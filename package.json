@@ -1,0 +1,23 @@
+{
+  "name": "team-task-manager",
+  "version": "1.0.0",
+  "description": "Backend-heavy team task management SaaS",
+  "main": "index.js",
+  "scripts": {
+    "start": "firebase serve --only functions",
+    "deploy": "firebase deploy",
+    "build": "npm run build --prefix functions",
+    "dev": "firebase serve --only functions",
+    "test": "npm test --prefix functions",
+    "frontend": "cd frontend && npm start"
+  },
+  "keywords": ["firebase", "saas", "task-management", "team"],
+  "author": "Team Task Manager",
+  "license": "MIT",
+  "dependencies": {
+    "firebase": "^10.7.1"
+  },
+  "devDependencies": {
+    "firebase-tools": "^13.0.0"
+  }
+}

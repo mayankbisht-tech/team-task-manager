@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions for team membership validation
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserId() {
+      return request.auth.uid;
+    }
+    
+    // Simplified rules for development - more permissive
+    
+    // User profiles - users can only access their own profile
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && getUserId() == userId;
+    }
+    
+    // Teams - simplified access control
+    match /teams/{teamId} {
+      // Allow authenticated users to read and create teams
+      allow read, create: if isAuthenticated();
+      
+      // Allow team updates by authenticated users (simplified for now)
+      allow update, delete: if isAuthenticated();
+      
+      // Team members subcollection
+      match /members/{memberId} {
+        // Allow authenticated users to read and write members
+        allow read, write, create, delete: if isAuthenticated();
+      }
+      
+      // Team tasks subcollection
+      match /tasks/{taskId} {
+        // Allow authenticated users to manage tasks
+        allow read, write, create, update, delete: if isAuthenticated();
+      }
+    }
+    
+    // Invitations - simplified access
+    match /invitations/{invitationId} {
+      // Allow authenticated users to manage invitations
+      allow read, write, create, update, delete: if isAuthenticated();
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
